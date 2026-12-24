@@ -4,9 +4,11 @@ Inspect tool calls in coding sessions, compare runs and investigate failures. Th
 
 ## Runspan
 
-**How do 15 seconds of tool calls fit into a 12-second session?** Calls overlap. Runspan matches calls to results in Codex and Claude Code JSONL logs. In this synthetic example, tools cover 10 seconds and run concurrently for 4.
+[**Open the interactive profiler**](https://runspan.publicmug1.chatgpt.site/) · [Download the offline HTML app](https://runspan.publicmug1.chatgpt.site/runspan.html) · [Browser source](runspan/web/)
 
-[![Runspan timeline with six tool calls, three in flight at the peak and a two-second gap](runspan/example.svg)](runspan/)
+**How do 15 seconds of tool calls fit into a 12-second session?** Calls overlap. Runspan matches calls to results in Codex and Claude Code JSONL logs. In the Codex fixture below, tools cover 10 seconds and run concurrently for 4. Select **Codex fixture** in the browser to inspect the same timeline.
+
+[![Runspan timeline with six tool calls, three in flight at the peak and a two-second gap](runspan/example.svg)](https://runspan.publicmug1.chatgpt.site/)
 
 ```bash
 git clone https://github.com/TaimoorKhan10/agentops-control-tower.git

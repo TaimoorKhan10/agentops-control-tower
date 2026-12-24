@@ -1,5 +1,7 @@
 # Runspan
 
+[**Launch Runspan**](https://runspan.publicmug1.chatgpt.site/) · [Offline HTML](https://runspan.publicmug1.chatgpt.site/runspan.html) · [Browser walkthrough](web/)
+
 Measure overlapping tool calls in local Codex and Claude Code session logs. Runspan reads JSONL, matches calls to results and draws the periods when at least one call was outstanding. It uses the Python standard library and works offline.
 
 ![Six calls totaling 15 seconds cover 10 of the 12 seconds in this synthetic session. Three calls overlap at the peak.](example.svg)
@@ -7,6 +9,10 @@ Measure overlapping tool calls in local Codex and Claude Code session logs. Runs
 The shell accounts for **8 seconds** in this example, but it is the only active group for just **4 seconds**. Search runs entirely alongside other calls. The two-second gap from 6 to 8 has no observed tool activity. The log alone cannot explain the gap.
 
 ## Try it
+
+In the browser, choose **Compare** and select **Sequential review**. The same 27 synthetic calls take 89.1 seconds back to back and span 48 seconds in the parallel example. Switch to **Codex fixture** to reproduce the six calls above.
+
+### Python CLI
 
 Run from the repository root with Python 3.10 or newer. Both examples use synthetic data.
 

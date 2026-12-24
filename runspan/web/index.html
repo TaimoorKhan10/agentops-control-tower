@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Runspan · Coding agent profiler</title>
+<meta name="description" content="Explore tool concurrency in Codex and Claude Code. Compare two sessions, inspect overlapping calls and export a timing chart in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111517' rx='7'/%3E%3Cpath stroke='%2359ebbe' stroke-width='4' d='M4 9h15M8 16h20M13 23h11'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 8V5h7l2 2h9v3M2 10h20l-3 10H5z"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><path d="M6 6v12m12-12v2c0 7-12 3-12 9"/><circle cx="6" cy="4" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="20" r="2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 6 9 11 9-5 9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="cmp" viewBox="0 0 24 24"><path d="M4 4v16m16-16v16M4 8h10M10 16h10"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header><nav class="wrap">
+<div class="brand"><svg width="35" height="30" viewBox="0 0 35 30" aria-hidden="true"><path stroke="currentColor" stroke-width="5" d="M0 6h21M5 15h29M11 24h16"/></svg>Runspan</div>
+<div class="right"><button id="helpBtn" class="bare"><svg><use href="#help"/></svg>Guide</button>
+<a class="button" href="https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan" target="_blank" rel="noopener"><svg><use href="#branch"/></svg>GitHub</a></div>
+</nav></header>
+<main class="wrap">
+<div class="intro">
+  <div><h1>Session profiler</h1><p>Inspect overlapping tool calls in Codex and Claude Code.</p></div>
+  <div class="load"><button id="compare"><svg><use href="#cmp"/></svg>Compare</button>
+  <button class="primary" id="open"><svg><use href="#folder"/></svg>Open log</button></div>
+</div>
+<input type="file" hidden id="file" accept=".jsonl,.ndjson,.json,.txt">
+<div id="error" role="alert" hidden></div>
+<div id="panel">
+  <div class="toolbar">
+    <div class="inline">
+      <div class="select"><select id="session" aria-label="Choose session"><option value="parallel">Parallel review</option><option value="serial">Sequential review</option><option value="codex">Codex fixture</option><option value="claude">Claude Code fixture</option></select><svg><use href="#down"/></svg></div>
+      <span id="badge">Synthetic</span>
+    </div>
+    <div class="right">
+      <span class="meta" id="info"></span>
+      <button id="export" class="bare"><svg><use href="#save"/></svg>Export</button>
+    </div>
+  </div>
+  <div id="baseline" hidden></div>
+  <div id="metrics"></div>
+  <div class="chartSection">
+    <div class="toolbar tight"><h2>Tool timeline</h2>
+      <div class="switch"><button aria-pressed="true" id="all">All activity</button><button aria-pressed="false" id="exclusive">Exclusive</button></div>
+    </div>
+    <div id="timeline"><div id="labels"></div><div id="plot"><canvas id="chart" aria-label="Outstanding calls over time and activity per group"></canvas>
+    <div id="marker"><span></span></div><input type="range" id="cursor" min="0" max="10000" step="1" aria-label="Inspect session time"></div><div id="times"></div></div>
+    <div class="readout"><button id="play" title="Play timeline" aria-label="Play timeline"></button><span id="stamp"></span><span id="live"></span></div>
+    <div id="note" hidden></div>
+  </div>
+</div>
+<div id="safety"><svg><use href="#shield"/></svg><span>Logs stay in this tab. Drop a JSONL file anywhere to inspect it.</span></div>
+<section class="details">
+  <h2>Time by tool group</h2><p id="insight"></p>
+  <div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="breakdown"></tbody></table></div>
+</section>
+<footer><span>Built by <a href="https://github.com/TaimoorKhan10">Taimoor Khan</a></span>
+<a href="https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan#compare-two-runs">Python CLI &amp; CI</a>
+<a href="https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan/web">Source code</a></footer>
+</main>
+<div id="drop" hidden>Open one JSONL session</div>
+<dialog id="modal" aria-labelledby="title"><div class="toolbar tight"><h2 id="title"></h2><button class="bare close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<noscript>Enable JavaScript to analyze sessions locally.</noscript>
+</body></html>
