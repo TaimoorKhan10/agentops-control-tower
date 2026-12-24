@@ -271,7 +271,7 @@ $("export").onclick=()=>{
     <p>Both exports contain the current session only.</p>
     <button class="row" id="copy">Copy summary</button>
     <div id="offline"></div>`);
-  if(location.protocol!=="file:") $("offline").innerHTML='<a class="button row" href="runspan.html" download>Download offline app · HTML</a>';
+  if(location.protocol!=="file:") $("offline").innerHTML='<a class="button row" href="runspan.zip" download>Download offline app · ZIP</a>';
   $("png").onclick=()=>{exportPNG();$("modal").close()};
   $("json").onclick=()=>{
     save(new Blob([JSON.stringify(current,null,2)+"\n"],{type:"application/json"}),"runspan.json");

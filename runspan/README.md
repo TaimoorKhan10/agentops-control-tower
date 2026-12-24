@@ -1,6 +1,6 @@
 # Runspan
 
-[**Launch Runspan**](https://runspan.publicmug1.chatgpt.site/) · [Offline HTML](https://runspan.publicmug1.chatgpt.site/runspan.html) · [Browser walkthrough](web/)
+[**Launch Runspan**](https://runspan.publicmug1.chatgpt.site/) · [Offline ZIP](https://runspan.publicmug1.chatgpt.site/runspan.zip) · [Browser walkthrough](web/)
 
 Measure overlapping tool calls in local Codex and Claude Code session logs. Runspan reads JSONL, matches calls to results and draws the periods when at least one call was outstanding. It uses the Python standard library and works offline.
 

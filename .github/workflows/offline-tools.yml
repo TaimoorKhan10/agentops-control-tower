@@ -29,4 +29,5 @@ jobs:
       - name: Verify browser and Python reports agree
         run: node --test runspan/web/engine.test.cjs
       - name: Build the offline HTML app
-        run: python -S runspan/web/bundle.py runspan.html
+        run: python -S runspan/web/bundle.py runspan.html --zip
+      - run: python -S -m zipfile -t runspan.zip

@@ -3,6 +3,7 @@ import base64
 import hashlib
 from pathlib import Path
 import sys
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 source = Path(__file__).resolve().parent
 if (source / "dist").is_dir():
@@ -25,3 +26,10 @@ page = page.replace("</body>", "".join(scripts)+"</body>")
 out = Path(sys.argv[1]) if len(sys.argv)>1 else source / "runspan.html"
 with out.open("w", encoding="utf-8", newline="\n") as stream:
     stream.write(page)
+
+# A ZIP avoids hosting redirects that open HTML in a new page instead of saving it.
+if "--zip" in sys.argv[2:]:
+    info = ZipInfo("runspan.html", date_time=(2026, 1, 1, 0, 0, 0))
+    info.compress_type = ZIP_DEFLATED
+    with ZipFile(out.with_suffix(".zip"), "w") as archive:
+        archive.writestr(info, page.encode("utf-8"))

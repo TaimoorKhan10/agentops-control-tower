@@ -1,6 +1,6 @@
 # Runspan for the browser
 
-[Open the profiler](https://runspan.publicmug1.chatgpt.site/) · [Get the standalone HTML file](https://runspan.publicmug1.chatgpt.site/runspan.html) · [Python CLI](../)
+[Open the profiler](https://runspan.publicmug1.chatgpt.site/) · [Get the offline ZIP](https://runspan.publicmug1.chatgpt.site/runspan.zip) · [Python CLI](../)
 
 ## Compare the same work under two schedules
 
@@ -20,12 +20,12 @@ The page handles one session of up to 20 MiB and 50,000 distinct call IDs per fi
 
 ## Run and verify locally
 
-Open `index.html` with its neighboring scripts and stylesheet, or download the single HTML file through **Export**. The app does not send log contents to a server, use browser storage or load third-party libraries. For sensitive sessions, build the standalone file yourself and open it offline.
+Open `index.html` with its neighboring scripts and stylesheet, or choose **Export**, download the ZIP and open the extracted `runspan.html`. The app does not send log contents to a server, use browser storage or load third-party libraries. For sensitive sessions, build the standalone file yourself and open it offline.
 
 From the repository root with Python 3.10+ and Node 20+ available, run
 
 ```sh
-python -S runspan/web/bundle.py runspan.html
+python -S runspan/web/bundle.py runspan.html --zip
 node --test runspan/web/engine.test.cjs
 ```
 
