@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const colors = {Read:"#71b7ff", Search:"#b39aff", Shell:"#60e9bb", Edit:"#ffbd73", Agent:"#f18fbd", Other:"#9db1c4"};
+const colors = {Model:"#63dcec", Read:"#71b7ff", Search:"#b39aff", Shell:"#60e9bb", Edit:"#ffbd73", Agent:"#f18fbd", Other:"#9db1c4"};
 const series = [
   ["Read",0,1.6],["Read",2.2,4.7],["Read",6.5,8.8],["Read",12,13.2],["Read",15.4,17.1],
   ["Read",24.1,27.8],["Read",30,31.6],["Read",37.5,40],["Read",43,44.1],
@@ -14,6 +14,7 @@ function sample(rows) {
   return Runspan.analyze(rows.map(([group,a,b]) => ({group,start:Math.round(a*1e6),end:Math.round(b*1e6)})));
 }
 const sessions = {
+  flight:sample([["Model",0,.45],["Read",.5,2.1],["Search",.65,2.75],["Model",2.15,3.05],["Edit",3.2,3.5]]),
   parallel:sample(series),
   serial:sample(series.map(([name,a,b]) => {
     const start = serial;
@@ -25,7 +26,7 @@ const sessions = {
 };
 let current = sessions.parallel, reference = null, refName = "", mode = "current";
 let exclusive = false, fraction = .5, playing = false, frame, lanes = [], bars = {};
-const metrics = [["Window","window_ms"],["Tool coverage","covered_ms"],["Parallel time","parallel_ms"],["Peak calls","peak"]];
+const metrics = [["Window","window_ms"],["Call coverage","covered_ms"],["Parallel time","parallel_ms"],["Peak calls","peak"]];
 function fmt(ms) {
   if (!ms) return "0 s";
   const [div,unit] = ms < 1 ? [.001,"µs"] : ms < 1000 ? [1,"ms"] : ms < 120000 ? [1000,"s"] :
@@ -195,7 +196,7 @@ async function loadFile(file,target){
     }
     render();
   } catch (error) {
-    warn(error.constructor===Error?error.message:"Unable to read this file. Choose a JSONL log.");
+    warn(error.constructor===Error?error.message:"Unable to read this file. Choose a JSONL log or replayd flight.");
   }
 }
 window.ondragover=e=>{
@@ -215,7 +216,7 @@ function dialog(title,html){
 document.querySelector(".close").onclick=()=>$("modal").close();
 $("compare").onclick=()=>{
   dialog("Compare with a baseline",'<p>Changes show the current session minus the selected baseline. The timeline always shows the current session.</p>'+
-    '<button class="row primary" id="chooseBase">Open baseline JSONL</button>'+
+    '<button class="row primary" id="chooseBase">Open baseline file</button>'+
     [...$("session").options].filter(o=>samplesOnly(o)).map(o=>
     '<button class="row" data-key="'+o.value+'">'+o.textContent+' · '+fmt(sessions[o.value].covered_ms)+' covered</button>').join(""));
   function samplesOnly(o){return o.value!=="local" && sessions[o.value]!==current}
@@ -227,7 +228,7 @@ $("compare").onclick=()=>{
 };
 $("helpBtn").onclick=()=>dialog("Reading a session",`
   <p><b>Try the two review sessions.</b> Both contain the same synthetic calls. The sequential version puts every call back to back. Choose Compare to see the difference.</p>
-  <p><b>Open a local file.</b> Choose one Codex rollout or Claude Code JSONL log up to 20 MiB. Calls and results need matching IDs and timezone-aware timestamps. Unknown events are ignored. Check the matched count against your source.</p>
+  <p><b>Open a local file.</b> Choose a Codex or Claude Code JSONL log with paired IDs and timezone-aware timestamps, or one compact replayd flight file with relative timings. Model includes explicitly instrumented model calls only. Limit 20 MiB. Unknown events are ignored. Check the matched count against your source.</p>
   <p><b>Inspect the chart.</b> Drag the cursor, use the arrow keys or press play. Playback compresses a session into 16 seconds. The line shows outstanding calls. Each lane merges overlapping calls from the same group.</p>
   <p><b>Window</b> spans the first matched call to the last result. <b>Coverage</b> counts time with at least one call in flight. <b>Parallel time</b> counts two or more. <b>Exclusive</b> highlights periods when only one group is active.</p>
   <p>These are observed intervals, including possible queueing and logging delays. A gap alone cannot establish model latency or the benefit of removing a tool.</p>

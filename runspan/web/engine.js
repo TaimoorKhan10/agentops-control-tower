@@ -7,7 +7,7 @@ const Runspan = (() => {
     Shell: ["bash", "shell", "shell_command", "exec_command", "local_shell"],
     Edit: ["apply_patch", "edit", "write", "multiedit", "notebookedit"],
     Agent: ["agent", "task", "spawn_agent", "wait_agent", "send_message"],
-    Other: []
+    Model: [], Other: []
   };
   const groups = Object.keys(names);
   const aliases = new Map(groups.flatMap(g => names[g].map(n => [n, g])));
@@ -43,14 +43,34 @@ const Runspan = (() => {
     }
     return [];
   }
+  function flightSpans(calls) {
+    if (!Array.isArray(calls) || !calls.length || calls.length > 1000) throw Error("Invalid flight count.");
+    let previous = 0;
+    return calls.map(call => {
+      const {kind,name,start_us:start,duration_us:duration} = call || {};
+      if (!["tool","model"].includes(kind) || typeof name !== "string" || !name.trim() ||
+          ![start,duration].every(n=>Number.isSafeInteger(n) && n>=0 && n<=9007199254740) || start<previous)
+        throw Error("Invalid flight timing or label.");
+      previous = start;
+      return {start, end:start+duration, group:kind==="model"?"Model":aliases.get(name.toLowerCase())||"Other"};
+    });
+  }
   function parse(text) {
+    let flight=null, recordsSeen=0;
     const ids = new Map(), issues = {};
     const issue = k => { issues[k] = (issues[k] || 0) + 1; };
     for (const line of text.split("\n")) {
       if (!line.trim()) continue;
-      let events, at;
+      if (flight) throw Error("Use one flight per file.");
+      recordsSeen++;
+      let events, at, row;
+      try { row = JSON.parse(line); } catch { issue("invalid_records"); continue; }
+      if (row?.format==="replayd.flight/1") {
+        if (recordsSeen !== 1) throw Error("Use one flight per file.");
+        flight=flightSpans(row.calls);
+        continue;
+      }
       try {
-        const row = JSON.parse(line);
         events = records(row);
         if (!events.length) continue;
         at = time(row.timestamp);
@@ -72,6 +92,7 @@ const Runspan = (() => {
         if (ids.size > 50000) throw Error("Over 50,000 call IDs. Use the Python CLI for larger logs.");
       }
     }
+    if (flight) return analyze(flight);
     const spans = [];
     for (const p of ids.values()) {
       if (p.duplicate) issue("duplicate_ids");
@@ -83,7 +104,7 @@ const Runspan = (() => {
     return analyze(spans, issues);
   }
   function analyze(spans, issues = {}) {
-    if (!spans.length) throw Error("No complete calls found. Choose a supported JSONL session with timed calls and results.");
+    if (!spans.length) throw Error("No complete calls found. Choose a supported JSONL session or replayd flight.");
     let origin = Infinity, end = -Infinity, summed = 0;
     const edges = new Map(), rows = {};
     for (const {group, start, end:stop} of spans) {

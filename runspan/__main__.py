@@ -19,9 +19,9 @@ def measure(path):
 def main():
     parser = argparse.ArgumentParser(description="Profile tool overlap in local coding sessions.")
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("session", nargs="?", help="Codex or Claude Code JSONL path, or - for stdin")
+    source.add_argument("session", nargs="?", help="Codex or Claude Code JSONL or replayd flight path, or - for stdin")
     source.add_argument("--demo", action="store_true", help="use the synthetic Codex fixture")
-    parser.add_argument("--baseline", type=Path, help="compare against a second JSONL file")
+    parser.add_argument("--baseline", type=Path, help="compare against a second session file")
     parser.add_argument("--max-increase-ms", type=int, help="allowed increase in covered ms")
     parser.add_argument("--strict", action="store_true", help="reject incomplete or malformed data")
     parser.add_argument("--json", action="store_true", help="print machine-readable data")

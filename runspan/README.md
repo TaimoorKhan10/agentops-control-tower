@@ -2,7 +2,7 @@
 
 [**Launch Runspan**](https://runspan.publicmug1.chatgpt.site/) · [Offline ZIP](https://runspan.publicmug1.chatgpt.site/runspan.zip) · [Browser walkthrough](web/)
 
-Measure overlapping tool calls in local Codex and Claude Code session logs. Runspan reads JSONL, matches calls to results and draws the periods when at least one call was outstanding. It uses the Python standard library and works offline.
+Measure overlapping calls in local Codex and Claude Code logs or a replayd flight recording. Runspan reads JSONL, matches calls to results and draws the periods when at least one call was outstanding. It uses the Python standard library and works offline.
 
 ![Six calls totaling 15 seconds cover 10 of the 12 seconds in this synthetic session. Three calls overlap at the peak.](example.svg)
 
@@ -61,7 +61,9 @@ The [sweep](core.py) uses integer microseconds and half-open intervals. At each 
 
 ## Input and privacy
 
-Supply one session per file with timezone-aware ISO timestamps on each relevant row. Supported shapes are limited to the following records.
+**replayd flight recorder.** Open a [flight fixture](examples/flight.json) with `python -m runspan runspan/examples/flight.json --strict` or select **replayd flight** in the browser. [Record your own](https://github.com/TaimoorKhan10/replayd/blob/main/docs/flight.md) using synthetic data first. A single compact `replayd.flight/1` object contains up to 1,000 calls. Runspan validates timing fields, kinds and labels only. It uses relative integer microseconds, groups model boundaries under Model and ignores arguments, outputs, costs and error messages. Durations include failed calls. Never combine a flight and a JSONL log on the same clock.
+
+For Codex and Claude Code, supply one session per file with timezone-aware ISO timestamps on each relevant row. Supported shapes are limited to the following records.
 
 - [Codex fixture](examples/codex.jsonl) uses `response_item` payloads with `function_call` or `custom_tool_call` and their corresponding `_output` records, paired by `call_id`. Event mirrors are ignored.
 - [Claude Code fixture](examples/claude.jsonl) uses `assistant` and `user` records containing `message.content` blocks of type `tool_use` and `tool_result`, paired by `id` and `tool_use_id`. Blocks in a single record share its timestamp.

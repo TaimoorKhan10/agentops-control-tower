@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Runspan · Coding agent profiler</title>
-<meta name="description" content="Explore tool concurrency in Codex and Claude Code. Compare two sessions, inspect overlapping calls and export a timing chart in your browser.">
+<meta name="description" content="Explore tool concurrency in Codex, Claude Code and replayd. Compare two sessions, inspect overlapping calls and export a timing chart in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111517' rx='7'/%3E%3Cpath stroke='%2359ebbe' stroke-width='4' d='M4 9h15M8 16h20M13 23h11'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script defer src="engine.js"></script><script defer src="app.js"></script>
@@ -29,7 +29,7 @@
 </nav></header>
 <main class="wrap">
 <div class="intro">
-  <div><h1>Session profiler</h1><p>Inspect overlapping tool calls in Codex and Claude Code.</p></div>
+  <div><h1>Session profiler</h1><p>Inspect overlapping tool calls in Codex, Claude Code and replayd.</p></div>
   <div class="load"><button id="compare"><svg><use href="#cmp"/></svg>Compare</button>
   <button class="primary" id="open"><svg><use href="#folder"/></svg>Open log</button></div>
 </div>
@@ -38,7 +38,7 @@
 <div id="panel">
   <div class="toolbar">
     <div class="inline">
-      <div class="select"><select id="session" aria-label="Choose session"><option value="parallel">Parallel review</option><option value="serial">Sequential review</option><option value="codex">Codex fixture</option><option value="claude">Claude Code fixture</option></select><svg><use href="#down"/></svg></div>
+      <div class="select"><select id="session" aria-label="Choose session"><option value="parallel">Parallel review</option><option value="serial">Sequential review</option><option value="codex">Codex fixture</option><option value="claude">Claude Code fixture</option><option value="flight">replayd flight</option></select><svg><use href="#down"/></svg></div>
       <span id="badge">Synthetic</span>
     </div>
     <div class="right">
@@ -49,7 +49,7 @@
   <div id="baseline" hidden></div>
   <div id="metrics"></div>
   <div class="chartSection">
-    <div class="toolbar tight"><h2>Tool timeline</h2>
+    <div class="toolbar tight"><h2>Call timeline</h2>
       <div class="switch"><button aria-pressed="true" id="all">All activity</button><button aria-pressed="false" id="exclusive">Exclusive</button></div>
     </div>
     <div id="timeline"><div id="labels"></div><div id="plot"><canvas id="chart" aria-label="Outstanding calls over time and activity per group"></canvas>
@@ -58,16 +58,18 @@
     <div id="note" hidden></div>
   </div>
 </div>
-<div id="safety"><svg><use href="#shield"/></svg><span>Logs stay in this tab. Drop a JSONL file anywhere to inspect it.</span></div>
+<div id="safety"><svg><use href="#shield"/></svg><span>Logs stay in this tab. Drop a JSONL log or replayd flight file anywhere.</span></div>
 <section class="details">
-  <h2>Time by tool group</h2><p id="insight"></p>
+  <h2>Time by group</h2><p id="insight"></p>
   <div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="breakdown"></tbody></table></div>
 </section>
-<footer><span>Built by <a href="https://github.com/TaimoorKhan10">Taimoor Khan</a></span>
+<footer><a href="https://runspan.publicmug1.chatgpt.site/flight.html">Flight review</a>
+<a href="https://runspan.publicmug1.chatgpt.site/releases.html">Release benchmark</a>
+<span>Built by <a href="https://github.com/TaimoorKhan10">Taimoor Khan</a></span>
 <a href="https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan#compare-two-runs">Python CLI &amp; CI</a>
 <a href="https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan/web">Source code</a></footer>
 </main>
-<div id="drop" hidden>Open one JSONL session</div>
+<div id="drop" hidden>Open one session</div>
 <dialog id="modal" aria-labelledby="title"><div class="toolbar tight"><h2 id="title"></h2><button class="bare close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <noscript>Enable JavaScript to analyze sessions locally.</noscript>
 </body></html>

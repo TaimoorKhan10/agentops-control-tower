@@ -9,6 +9,7 @@ import json
 
 _EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 _GROUPS = {
+    "Model": set(),
     "Shell": {"bash", "shell", "shell_command", "exec_command", "local_shell"},
     "Read": {"read", "read_file", "view_image", "list_dir", "ls"},
     "Search": {"grep", "glob", "search", "websearch", "web_search", "webfetch"},
@@ -70,22 +71,57 @@ def _events(row):
                 yield "claude", block.get("tool_use_id"), False, None
 
 
+def _flight(row):
+    """Extract only the timing projection of a single replayd.flight/1 record."""
+    calls = row.get("calls")
+    if not isinstance(calls, list) or not 1 <= len(calls) <= 1000:
+        raise ValueError("invalid flight call count")
+    spans = []
+    previous = 0
+    for call in calls:
+        if not isinstance(call, dict):
+            raise ValueError("invalid flight event")
+        kind, name = call.get("kind"), call.get("name")
+        start, duration = call.get("start_us"), call.get("duration_us")
+        if (kind not in ("tool", "model") or not isinstance(name, str) or not name.strip()
+                or any(type(v) is not int or not 0 <= v <= 9007199254740
+                       for v in (start, duration)) or start < previous):
+            raise ValueError("invalid flight timing or label")
+        previous = start
+        group = "Model" if kind == "model" else _group(name)
+        spans.append(Span(group, start, start + duration))
+    return sorted(spans, key=lambda s: (s.start, s.end))
+
+
 def read_log(lines):
     """Pair IDs even when results are interleaved. Never pair ambiguous duplicates."""
     pairs = defaultdict(lambda: [[], []])
     issues = Counter()
+    flight = None
+    records = 0
     for line in lines:
         if not line.strip():
             continue
+        row = None
+        records += 1
+        if flight is not None:
+            raise ValueError("use one flight per file")
         try:
             row = json.loads(line)
             if not isinstance(row, dict):
                 raise ValueError
+            if row.get("format") == "replayd.flight/1":
+                if records != 1:
+                    raise ValueError
+                flight = _flight(row)
+                continue
             events = list(_events(row))
             if not events:
                 continue
             at = _time(row.get("timestamp"))
         except (ValueError, TypeError, OverflowError, RecursionError):
+            if isinstance(row, dict) and row.get("format") == "replayd.flight/1":
+                raise ValueError("invalid or mixed flight recording") from None
             issues["invalid_records"] += 1
             continue
         for source, key, start, name in events:
@@ -97,6 +133,8 @@ def read_log(lines):
                 continue
             pairs[source, key][0 if start else 1].append((at, _group(name) if start else None))
 
+    if flight is not None:
+        return flight, {}
     spans = []
     for starts, ends in pairs.values():
         if len(starts) > 1 or len(ends) > 1:

@@ -3,7 +3,7 @@
 from xml.sax.saxutils import escape
 
 METRICS = ("window_ms", "summed_ms", "covered_ms", "parallel_ms", "uncovered_ms", "peak")
-COLORS = {"Read": "#88c6ff", "Search": "#b4a5ff", "Shell": "#51e1b7",
+COLORS = {"Model": "#63dcec", "Read": "#88c6ff", "Search": "#b4a5ff", "Shell": "#51e1b7",
           "Edit": "#ffc57e", "Agent": "#ff9db5", "Other": "#bed0df"}
 
 

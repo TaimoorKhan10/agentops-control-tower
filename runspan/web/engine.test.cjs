@@ -55,3 +55,23 @@ test("Python and browser agree across 1,000 interleaved call pairs",()=>{
   }
   checkPython(rows.reverse().join("\n"));
 });
+test("Profile one replayd flight with model spans and no payloads",()=>{
+  const tape=JSON.parse(fs.readFileSync(path.join(root,"runspan/examples/flight.json"),"utf8"));
+  tape.calls[0].result="private-output";
+  tape.calls[1].arguments={name:"private-input"};
+  const text=JSON.stringify(tape);
+  const r=parse(text);
+  assert.equal(r.groups.Model.calls,2);
+  assert.equal(r.groups.Model.exclusive_ms,750);
+  assert.equal(r.parallel_ms,2050);
+  assert.doesNotMatch(JSON.stringify(r),/private|draft|review/);
+  checkPython(text);
+  for(const bad of [text+"\n"+text,fixture("codex")+"\n"+text,text+"\n"+fixture("claude"),
+    text.replace('"start_us":0','"start_us":-1'),text.replace('"duration_us":450000','"duration_us":false')]){
+    assert.throws(()=>parse(bad),/flight/);
+    const result=spawnSync(process.env.PYTHON||"python",["-S","-m","runspan","-","--json"],
+      {cwd:root,input:bad,encoding:"utf8"});
+    assert.equal(result.status,2);
+    assert.doesNotMatch(result.stderr,/private/);
+  }
+});
