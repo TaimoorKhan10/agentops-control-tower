@@ -1,0 +1,73 @@
+# Runspan
+
+Measure overlapping tool calls in local Codex and Claude Code session logs. Runspan reads JSONL, matches calls to results and draws the periods when at least one call was outstanding. It uses the Python standard library and works offline.
+
+![Six calls totaling 15 seconds cover 10 of the 12 seconds in this synthetic session. Three calls overlap at the peak.](example.svg)
+
+The shell accounts for **8 seconds** in this example, but it is the only active group for just **4 seconds**. Search runs entirely alongside other calls. The two-second gap from 6 to 8 has no observed tool activity. The log alone cannot explain the gap.
+
+## Try it
+
+Run from the repository root with Python 3.10 or newer. Both examples use synthetic data.
+
+```bash
+git clone https://github.com/TaimoorKhan10/agentops-control-tower.git
+cd agentops-control-tower
+python -m runspan --demo --svg timeline.svg
+python -m runspan runspan/examples/claude.jsonl --json
+```
+
+For your own session, pass a local file path or pipe one JSONL stream to `python -m runspan -`. The SVG exporter creates a new file and refuses to overwrite existing files. Its lanes show the union of each group's intervals. The top line counts outstanding calls, including simultaneous calls within a single group.
+
+## Compare two runs
+
+Use the same workload and collection method for both runs. The following fixtures deliberately have different timings to demonstrate a failing check.
+
+```bash
+python -m runspan runspan/examples/codex.jsonl \
+  --baseline runspan/examples/claude.jsonl --max-increase-ms 500
+```
+
+Covered time goes from 9,000 to 10,000 ms. The 1,000 ms increase exceeds the budget, so this command exits **1**. A budget of 1,000 passes. Omit the budget to print changes without enforcing a limit. Use `--json` for relative segments, per-group data and a `delta` object (current minus baseline). The SVG always shows the current run.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Report generated. Check stderr or the JSON issue counts for partial input. |
+| 1 | Increase in covered time exceeded the budget. |
+| 2 | Bad arguments, file error, no usable pairs, or invalid data in strict mode. |
+
+`--strict` rejects either input if there are detected issues. A timing budget implies strict mode. Single runs are noisy. Repeat a workload before attributing a timing change to a code change.
+
+## What the numbers mean
+
+All times come from recorded boundaries. A call can include queueing, logging delays and time spent awaiting a result. These measurements cannot establish CPU utilization, model latency, dependency order or the speedup from removing a tool.
+
+| Field | Definition |
+| --- | --- |
+| Window | First matched call to last matched result. Excludes the rest of the session. |
+| Sum of calls | Sum of every matched duration, counting overlap repeatedly. |
+| Covered | Time with at least one outstanding call. |
+| Parallel | Time with two or more outstanding calls. Included in covered time. |
+| Uncovered | Window minus covered time. |
+| Exclusive | Time with only the named group active. Several calls in that group may overlap. |
+
+The [sweep](core.py) uses integer microseconds and half-open intervals. At each timestamp it applies all count changes together, so touching intervals never create a false concurrency peak. A zero-duration pair counts as a call but occupies no time. After parsing, sorting and sweeping *n* pairs costs O(*n* log *n*) time and O(*n*) space for a fixed set of groups.
+
+## Input and privacy
+
+Supply one session per file with timezone-aware ISO timestamps on each relevant row. Supported shapes are limited to the following records.
+
+- [Codex fixture](examples/codex.jsonl) uses `response_item` payloads with `function_call` or `custom_tool_call` and their corresponding `_output` records, paired by `call_id`. Event mirrors are ignored.
+- [Claude Code fixture](examples/claude.jsonl) uses `assistant` and `user` records containing `message.content` blocks of type `tool_use` and `tool_result`, paired by `id` and `tool_use_id`. Blocks in a single record share its timestamp.
+
+Unrelated events and unrecognized shapes are ignored, even in strict mode. Malformed records, missing identifiers or names, duplicate IDs, unfinished calls, orphan results and reversed timestamps are counted separately. Ambiguous pairs are excluded. Log formats can change. Compare the matched call count with your source before using the figures.
+
+Raw logs can contain credentials and private code. Keep them outside the checkout. Reports use fixed group names, counts and relative measurements. Unrecognized tool names become `Other`. Timing patterns and categories can still be sensitive, so review exports before sharing them.
+
+## Reproduce the checks
+
+```bash
+python -S -m unittest discover -s tests -p 'test_runspan.py' -v
+```
+
+The [tests](../tests/test_runspan.py) regenerate the example SVG in memory and check interval arithmetic against a per-tick reference on 300 seeded random workloads. For timeouts, retries and error status in a single trace, use the [trace card exporter](../README.md#make-a-trace-card).

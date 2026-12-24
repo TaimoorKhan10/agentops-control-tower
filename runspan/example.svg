@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="459" viewBox="0 0 1000 459" role="img" aria-labelledby="title desc">
+<title id="title">Runspan | Tool concurrency</title>
+<desc id="desc">6 calls, peak 3 concurrent, 10000.0 ms covered, 4000.0 ms parallel.</desc>
+<rect width="1000" height="459" rx="18" fill="#0c1320"/>
+<rect x="38.000" y="27" width="21.000" height="5" rx="2" fill="#51e1b7"/>
+<rect x="43.000" y="36" width="33.000" height="5" rx="2" fill="#51e1b7"/>
+<rect x="48.000" y="45" width="19.000" height="5" rx="2" fill="#51e1b7"/>
+<text x="95" y="49" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="28">Runspan</text>
+<text x="960" y="46" text-anchor="end" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="15">SYNTHETIC SESSION    /    6 CALLS</text>
+<rect x="38.000" y="74" width="922.000" height="1" rx="0" fill="#2a3647"/>
+<text x="38" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Window</text>
+<text x="38" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">12 s</text>
+<text x="229" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Sum of calls</text>
+<text x="229" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">15 s</text>
+<text x="420" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Covered</text>
+<text x="420" y="146" text-anchor="start" fill="#51e1b7" font-family="Arial, sans-serif" font-weight="700" font-size="30">10 s</text>
+<text x="611" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Parallel</text>
+<text x="611" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">4 s</text>
+<text x="802" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Uncovered</text>
+<text x="802" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">2 s</text>
+<rect x="38.000" y="170" width="922.000" height="1" rx="0" fill="#2a3647"/>
+<rect x="147.000" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="147" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">0 s</text>
+<rect x="263.833" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="264" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">2 s</text>
+<rect x="380.667" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="381" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">4 s</text>
+<rect x="497.500" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="498" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">6 s</text>
+<rect x="614.333" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="614" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">8 s</text>
+<rect x="731.167" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="731" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">10 s</text>
+<rect x="848.000" y="197" width="1.000" height="208" rx="0" fill="#273447"/>
+<text x="848" y="434" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">12 s</text>
+<text x="38" y="232" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">In flight</text>
+<text x="960" y="232" text-anchor="end" fill="#eff5fb" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">3 peak</text>
+<path d="M147 248 V232 H205.417 V215 H263.833 V215 H322.250 V199 H380.667 V215 H439.083 V232 H497.500 V248 H614.333 V232 H672.750 V232 H848.000 V248 Z" fill="#1a4042"/>
+<path d="M147 248 V232 H205.417 V215 H263.833 V215 H322.250 V199 H380.667 V215 H439.083 V232 H497.500 V248 H614.333 V232 H672.750 V232 H848.000 V248" stroke="#51e1b7" stroke-width="2" fill="none"/>
+<text x="38" y="279" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Read</text>
+<rect x="147.000" y="265" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="147.000" y="265" width="116.833" height="16" rx="4" fill="#88c6ff"/>
+<rect x="322.250" y="265" width="58.417" height="16" rx="4" fill="#88c6ff"/>
+<text x="960" y="279" text-anchor="end" fill="#88c6ff" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">3 s</text>
+<text x="38" y="314" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Search</text>
+<rect x="147.000" y="300" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="263.833" y="300" width="175.250" height="16" rx="4" fill="#b4a5ff"/>
+<text x="960" y="314" text-anchor="end" fill="#b4a5ff" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">3 s</text>
+<text x="38" y="349" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Shell</text>
+<rect x="147.000" y="335" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="205.417" y="335" width="292.083" height="16" rx="4" fill="#51e1b7"/>
+<rect x="672.750" y="335" width="175.250" height="16" rx="4" fill="#51e1b7"/>
+<text x="960" y="349" text-anchor="end" fill="#51e1b7" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">8 s</text>
+<text x="38" y="384" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Edit</text>
+<rect x="147.000" y="370" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="614.333" y="370" width="58.417" height="16" rx="4" fill="#ffc57e"/>
+<text x="960" y="384" text-anchor="end" fill="#ffc57e" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">1 s</text>
+</svg>

@@ -1,0 +1,7 @@
+{"timestamp":"2026-01-01T10:00:00+00:00","type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","id":"q1","input":{}},{"type":"tool_use","name":"Grep","id":"q2","input":{}}]}}
+{"timestamp":"2026-01-01T10:00:02Z","type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"q2","content":"sample"}]}}
+{"timestamp":"2026-01-01T10:00:04Z","type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"q1","content":"sample"}]}}
+{"timestamp":"2026-01-01T10:00:05Z","type":"assistant","message":{"content":[{"type":"tool_use","name":"Edit","id":"q3","input":{}}]}}
+{"timestamp":"2026-01-01T10:00:06Z","type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"q3","content":"sample"}]}}
+{"timestamp":"2026-01-01T10:00:06Z","type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"q4","input":{}}]}}
+{"timestamp":"2026-01-01T10:00:10Z","type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"q4","content":"sample"}]}}

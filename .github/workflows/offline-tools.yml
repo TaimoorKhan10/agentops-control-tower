@@ -1,0 +1,28 @@
+name: Offline tools
+on:
+  push:
+    branches: [master]
+    paths: ['runspan/**', 'trace_card.py', 'docs/trace-card.svg', 'tests/**', '.github/workflows/offline-tools.yml']
+  pull_request:
+    paths: ['runspan/**', 'trace_card.py', 'docs/trace-card.svg', 'tests/**', '.github/workflows/offline-tools.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -S -m unittest discover -s tests -v
+      - run: python -S -m runspan --demo --strict --svg timeline.svg
+      - run: diff -u runspan/example.svg timeline.svg

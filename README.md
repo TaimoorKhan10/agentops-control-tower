@@ -1,10 +1,26 @@
 # AgentOps Control Tower
 
+Inspect tool calls in coding sessions, compare runs and investigate failures. The two command-line tools work offline with Python 3.10+ and no dependencies. The [dashboard](#explore-the-dashboard) adds a FastAPI backend and web interface.
+
+## Runspan
+
+**How do 15 seconds of tool calls fit into a 12-second session?** Calls overlap. Runspan matches calls to results in Codex and Claude Code JSONL logs. In this synthetic example, tools cover 10 seconds and run concurrently for 4.
+
+[![Runspan timeline with six tool calls, three in flight at the peak and a two-second gap](runspan/example.svg)](runspan/)
+
+```bash
+git clone https://github.com/TaimoorKhan10/agentops-control-tower.git
+cd agentops-control-tower
+python -m runspan --demo --svg timeline.svg
+```
+
+[Analyze a session](runspan/) · [Set a regression budget](runspan/#compare-two-runs) · [Inspect the sweep algorithm](runspan/core.py)
+
+## Make a trace card
+
 **Turn a tool trace into a diagram for a pull request or an incident review.** This run succeeded, but a timeout cost more than half its elapsed time. The retry makes the final status easy to misread.
 
 ![Synthetic trace with a 2,150 ms timeout, a successful retry and a final escalation](docs/trace-card.svg)
-
-## Make a trace card
 
 From the repository root, use Python 3.10 or newer. The exporter uses only the standard library. It runs offline and needs no database, model or API key.
 
@@ -74,6 +90,6 @@ Open [the dashboard](http://localhost:3000/dashboard). The API client defaults t
 
 ## Development
 
-Run the exporter tests from the root with `python -m unittest discover -s tests`. They check the sample rendering, payload omission, XML escaping, missing timings and file handling.
+Run `python -S -m unittest discover -s tests` from the repository root. The tests cover overlap arithmetic, both log formats, CLI exit codes, sample rendering, payload omission, XML escaping and file handling.
 
 [Trace schema](docs/trace-schema.md) · [Architecture](docs/architecture.md) · [Evaluation methodology](docs/evaluation-methodology.md) · [Failure taxonomy](docs/failure-taxonomy.md)

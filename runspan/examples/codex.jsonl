@@ -1,0 +1,12 @@
+{"timestamp":"2026-01-01T00:00:00Z","type":"response_item","payload":{"type":"function_call","name":"read_file","call_id":"one","arguments":"{}"}}
+{"timestamp":"2026-01-01T00:00:01Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","call_id":"two","arguments":"{}"}}
+{"timestamp":"2026-01-01T00:00:02Z","type":"response_item","payload":{"type":"function_call_output","call_id":"one","output":"synthetic"}}
+{"timestamp":"2026-01-01T00:00:02Z","type":"response_item","payload":{"type":"function_call","name":"grep","call_id":"three","arguments":"{}"}}
+{"timestamp":"2026-01-01T00:00:03Z","type":"response_item","payload":{"type":"function_call","name":"read_file","call_id":"four","arguments":"{}"}}
+{"timestamp":"2026-01-01T00:00:04Z","type":"response_item","payload":{"type":"function_call_output","call_id":"four","output":"synthetic"}}
+{"timestamp":"2026-01-01T00:00:05Z","type":"response_item","payload":{"type":"function_call_output","call_id":"three","output":"synthetic"}}
+{"timestamp":"2026-01-01T00:00:06Z","type":"response_item","payload":{"type":"function_call_output","call_id":"two","output":"synthetic"}}
+{"timestamp":"2026-01-01T00:00:08Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","call_id":"five","input":"synthetic"}}
+{"timestamp":"2026-01-01T00:00:09Z","type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"five","output":"synthetic"}}
+{"timestamp":"2026-01-01T00:00:09Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","call_id":"six","arguments":"{}"}}
+{"timestamp":"2026-01-01T00:00:12Z","type":"response_item","payload":{"type":"function_call_output","call_id":"six","output":"synthetic"}}
