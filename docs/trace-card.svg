@@ -1,0 +1,55 @@
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="920" height="437" viewBox="0 0 920 437" role="img">
+  <title id="title">Agent trace · success</title>
+  <desc id="desc">Recorded calls: 4. Known failures: 1. Bars compare individual call durations.</desc>
+  <rect x="0" y="0" width="920" height="437" fill="#f0f4fa" rx="14" />
+  <rect x="0" y="0" width="920" height="67" fill="#13233d" rx="14" />
+  <rect x="0" y="48" width="920" height="19" fill="#13233d" rx="0" />
+  <rect x="30" y="35" width="5" height="10" fill="#9bceff" rx="2" />
+  <rect x="38" y="20" width="5" height="25" fill="#9bceff" rx="2" />
+  <rect x="46" y="28" width="5" height="17" fill="#9bceff" rx="2" />
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="20" text-anchor="start" x="69" y="41" fill="#ffffff">AgentOps   /   Trace card</text>
+  <text font-family="system-ui, sans-serif" font-weight="500" font-size="15" text-anchor="end" x="890" y="40" fill="#c1d0e4">Tools visible</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="30" y="99" fill="#53647c">RUN STATUS</text>
+  <text font-family="system-ui, sans-serif" font-weight="700" font-size="25" text-anchor="start" x="30" y="134" fill="#166a55">SUCCESS</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="270" y="99" fill="#53647c">ELAPSED</text>
+  <text font-family="system-ui, sans-serif" font-weight="700" font-size="25" text-anchor="start" x="270" y="134" fill="#13233d">3,880 ms</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="524" y="99" fill="#53647c">TOOL CALLS</text>
+  <text font-family="system-ui, sans-serif" font-weight="700" font-size="25" text-anchor="start" x="524" y="134" fill="#13233d">4</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="714" y="99" fill="#53647c">KNOWN FAILURES</text>
+  <text font-family="system-ui, sans-serif" font-weight="700" font-size="25" text-anchor="start" x="714" y="134" fill="#b53532">1</text>
+  <rect x="26" y="156" width="868" height="1" fill="#c9d3e0" rx="0" />
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="30" y="185" fill="#53647c">STEP</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="104" y="185" fill="#53647c">TOOL</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="404" y="185" fill="#53647c">STATUS</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="start" x="545" y="185" fill="#53647c">RELATIVE DURATION</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="13" text-anchor="end" x="889" y="185" fill="#53647c">TIME</text>
+  <rect x="23" y="196" width="874" height="42" fill="#ffffff" rx="6" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="start" x="32" y="223" fill="#53647c">01</text>
+  <text font-family="monospace" font-weight="500" font-size="17" text-anchor="start" x="104" y="223" fill="#172235">lookup_order</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="16" text-anchor="start" x="404" y="223" fill="#166a55">success</text>
+  <rect x="545" y="211" width="206" height="9" fill="#dfe7f0" rx="4" />
+  <rect x="545" y="211" width="17" height="9" fill="#166a55" rx="4" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="end" x="889" y="223" fill="#172235">180 ms</text>
+  <rect x="23" y="244" width="874" height="42" fill="#ffebe8" rx="6" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="start" x="32" y="271" fill="#53647c">02</text>
+  <text font-family="monospace" font-weight="500" font-size="17" text-anchor="start" x="104" y="271" fill="#172235">fetch_policy</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="16" text-anchor="start" x="404" y="271" fill="#b53532">timeout</text>
+  <rect x="545" y="259" width="206" height="9" fill="#dfe7f0" rx="4" />
+  <rect x="545" y="259" width="206" height="9" fill="#b53532" rx="4" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="end" x="889" y="271" fill="#172235">2,150 ms</text>
+  <rect x="23" y="292" width="874" height="42" fill="#ffffff" rx="6" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="start" x="32" y="319" fill="#53647c">03</text>
+  <text font-family="monospace" font-weight="500" font-size="17" text-anchor="start" x="104" y="319" fill="#172235">fetch_policy</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="16" text-anchor="start" x="404" y="319" fill="#166a55">success</text>
+  <rect x="545" y="307" width="206" height="9" fill="#dfe7f0" rx="4" />
+  <rect x="545" y="307" width="40" height="9" fill="#166a55" rx="4" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="end" x="889" y="319" fill="#172235">420 ms</text>
+  <rect x="23" y="340" width="874" height="42" fill="#ffffff" rx="6" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="start" x="32" y="367" fill="#53647c">04</text>
+  <text font-family="monospace" font-weight="500" font-size="17" text-anchor="start" x="104" y="367" fill="#172235">escalate</text>
+  <text font-family="system-ui, sans-serif" font-weight="650" font-size="16" text-anchor="start" x="404" y="367" fill="#166a55">success</text>
+  <rect x="545" y="355" width="206" height="9" fill="#dfe7f0" rx="4" />
+  <rect x="545" y="355" width="30" height="9" fill="#166a55" rx="4" />
+  <text font-family="monospace" font-weight="500" font-size="15" text-anchor="end" x="889" y="367" fill="#172235">310 ms</text>
+  <text font-family="system-ui, sans-serif" font-weight="500" font-size="14" text-anchor="start" x="30" y="419" fill="#53647c">Bars scale to the slowest call. A dash means data was unavailable.</text>
+</svg>
