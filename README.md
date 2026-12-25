@@ -16,7 +16,7 @@ cd agentops-control-tower
 python -m runspan --demo --svg timeline.svg
 ```
 
-[Analyze a session](runspan/) · [Set a regression budget](runspan/#compare-two-runs) · [Inspect the sweep algorithm](runspan/core.py)
+[Analyze a session](runspan/) · [Set a regression budget](runspan/#compare-two-runs) · [Compare repeated trials](runspan/#compare-repeated-trials) · [Inspect the sweep algorithm](runspan/core.py)
 
 ## Make a trace card
 

@@ -44,6 +44,31 @@ Covered time goes from 9,000 to 10,000 ms. The 1,000 ms increase exceeds the bud
 
 `--strict` rejects either input if there are detected issues. A timing budget implies strict mode. Single runs are noisy. Repeat a workload before attributing a timing change to a code change.
 
+## Compare repeated trials
+
+One slow trial can disappear in a median. Run these commands from the repository root. The first one passes and the second exits 1.
+
+```bash
+python -S -m runspan.paired --demo --max-median-increase-us 0
+python -S -m runspan.paired --demo --max-pair-increase-us 1000
+```
+
+The seven synthetic trials each have two 20 ms calls. The median change in covered time is zero. In pair 7, overlap drops from 15 ms to zero, increasing covered time from 25 to 40 ms. The two calls still sum to 40 ms. This example illustrates the arithmetic only.
+
+### Use your own trials
+
+Collect repeated measurements of the same workload against both versions. Alternate which version runs first. Give each pair matching filenames, such as `baseline/01.json` and `candidate/01.json`. Use dedicated local directories with 3 to 1,000 matched files. [Timing-only replayd exports](https://github.com/TaimoorKhan10/replayd/blob/main/docs/flight.md#share-timing-without-payloads) work here. Use the same format and instrumentation on both sides.
+
+```bash
+python -S -m runspan.paired baseline/ candidate/ --json \
+  --max-median-increase-us 500 --max-pair-increase-us 5000
+```
+
+- The command reads top-level `.json` and `.jsonl` files. Pair numbers follow sorted filenames. Output omits paths, IDs and payloads. Match a reported number to your local sorted list.
+- Each pair must have equal call counts per group. Missing partners, detected parsing issues, symbolic links among trial files and reused files fail with exit 2. Group counts cannot establish equivalent work. Check inputs and outcomes separately, especially when tool names are removed.
+- Changes are candidate minus baseline in **microseconds**. The command takes the median of the paired changes in covered time. It exits 1 if the median or any single change exceeds its configured budget. Equality passes. Omit both limits to report only.
+- The 95% interval uses [ordered paired changes](paired.py) and exact binomial tails. It assumes independent trials from the same distribution of differences. For fewer than six pairs it is unavailable (`null` in JSON). Repeated copies, shared caches and changing workloads can make the interval misleading. The limits apply to observed changes independently of that interval.
+
 ## What the numbers mean
 
 All times come from recorded boundaries. A call can include queueing, logging delays and time spent awaiting a result. These measurements cannot establish CPU utilization, model latency, dependency order or the speedup from removing a tool.
