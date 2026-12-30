@@ -205,3 +205,15 @@ def analyze(spans, issues=None):
         },
         "issues": issues or {}, "segments": segments,
     }
+
+
+def group_count_changes(baseline, candidate):
+    """Describe only fixed group labels and counts, in baseline-to-candidate order."""
+    before, after = baseline["groups"], candidate["groups"]
+    changes = []
+    for group in sorted(before.keys() | after.keys()):
+        old = before.get(group, {}).get("calls", 0)
+        new = after.get(group, {}).get("calls", 0)
+        if old != new:
+            changes.append(f"{group} {old} -> {new}")
+    return changes

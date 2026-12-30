@@ -135,6 +135,35 @@ class Reports(unittest.TestCase):
         self.assertEqual(cli(*args, "999").returncode, 1)
         self.assertEqual(cli("--demo", "--max-increase-ms", "1").returncode, 2)
 
+    def test_group_check_rejects_skipped_calls_before_export(self):
+        args = [BASE, "--baseline", EXAMPLES / "codex.jsonl", "--max-increase-ms", "0"]
+        self.assertEqual(cli(*args).returncode, 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "timeline.svg"
+            result = cli(*args, "--require-matching-groups", "--json", "--svg", target)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertFalse(target.exists())
+            self.assertIn("Read 2 -> 1", result.stderr)
+            self.assertIn("Shell 2 -> 1", result.stderr)
+
+    def test_group_check_same_total_changed_mix_and_partial_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "baseline.jsonl"
+            path.write_text(event("a", "01") + "\n" + event("a", "02", False))
+            args = ["-", "--baseline", path, "--require-matching-groups"]
+            def candidate(name):
+                return event("b", "01", name=name) + "\n" + event("b", "03", False)
+
+            mismatch = cli(*args, data=candidate("private-tool"))
+            self.assertEqual(mismatch.returncode, 2)
+            self.assertIn("Other 0 -> 1", mismatch.stderr)
+            self.assertNotIn("private", mismatch.stdout + mismatch.stderr)
+            self.assertEqual(cli(*args, data=candidate("shell")).returncode, 0)
+            self.assertEqual(cli(*args, "--max-increase-ms", "0", data=candidate("shell")).returncode, 1)
+            self.assertEqual(cli(*args, data=candidate("shell") + "\nbad").returncode, 2)
+            self.assertEqual(cli("--demo", "--require-matching-groups").returncode, 2)
+
     def test_partial_and_strict_modes(self):
         sample = BASE.read_text() + "bad record\n"
         self.assertEqual(cli("-", data=sample).returncode, 0)

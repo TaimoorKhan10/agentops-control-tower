@@ -44,6 +44,18 @@ Covered time goes from 9,000 to 10,000 ms. The 1,000 ms increase exceeds the bud
 
 `--strict` rejects either input if there are detected issues. A timing budget implies strict mode. Single runs are noisy. Repeat a workload before attributing a timing change to a code change.
 
+### Check for skipped work
+
+A faster run may have skipped a step. In this synthetic comparison, covered time falls by one second, but the candidate makes one fewer read and one fewer shell call.
+
+```bash
+python -S -m runspan runspan/examples/claude.jsonl \
+  --baseline runspan/examples/codex.jsonl --max-increase-ms 0 \
+  --require-matching-groups
+```
+
+The timing budget alone passes. With `--require-matching-groups`, the command prints `Read 2 -> 1, Shell 2 -> 1` on stderr and exits **2** before writing JSON or SVG. Counts run from baseline to candidate. This option requires `--baseline`, implies strict mode and applies the same group check as repeated trials. Matching counts cannot verify tool arguments, order or outcomes.
+
 ## Compare repeated trials
 
 One slow trial can disappear in a median. Run these commands from the repository root. The first one passes and the second exits 1.

@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 import sys
 
-from .core import analyze, read_log
+from .core import analyze, group_count_changes, read_log
 from .report import compare
 
 MAX_PAIRS = 1000
@@ -92,11 +92,9 @@ def demo_pairs():
 def summarize(pairs):
     rows = []
     for index, (before, after) in enumerate(pairs, 1):
-        def signature(report):
-            return {group: data["calls"] for group, data in report["groups"].items()}
-
-        if signature(before) != signature(after):
-            raise ValueError(f"pair {index}: call counts by group differ")
+        changes = group_count_changes(before, after)
+        if changes:
+            raise ValueError(f"pair {index}: call counts by group differ: {', '.join(changes)}")
         delta = compare(after, before)
         rows.append({"pair": index, "baseline_us": round(before["covered_ms"] * 1000),
                      "candidate_us": round(after["covered_ms"] * 1000),
